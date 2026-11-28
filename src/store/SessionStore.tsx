@@ -5,6 +5,7 @@ import { UserStore } from './UserStore'
 import { buildScansParquet, buildCompositionsParquet, buildConfidencesParquet, buildPositionsParquet, downloadBlob } from '../services/ParquetExporter'
 import { uploadBatch } from '../services/UploadService'
 import { pingSession } from '../services/PulseService'
+import { relocate, type Location } from '../data/location'
 import type { Session, Scan, Material } from '../types'
 
 interface SessionState {
@@ -90,7 +91,9 @@ interface SessionContextValue {
   createSession: (system: string, gravityWell: string, region: string) => Promise<Session>
   openSession: (sessionId: string) => Promise<void>
   closeActiveView: () => void
-  addScan: (scan: Scan, materials: Material[]) => Promise<void>
+  updateSession: (session: Session) => Promise<void>
+  changeLocation: (sessionId: string, location: Location) => Promise<void>
+  addScan:(scan: Scan, materials: Material[]) => Promise<void>
   updateScan: (scan: Scan, materials: Material[]) => Promise<void>
   closeSession: (sessionId: string) => Promise<void>
   archiveSession: (sessionId: string) => Promise<void>
@@ -154,6 +157,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const closeActiveView = useCallback(() => {
     dispatch({ type: 'SET_ACTIVE', sessionId: null, scans: [], materials: {} })
   }, [])
+
+  // Saved AND kept in state: later updates start from this copy (a copy only in IndexedDB was
+  // overwritten by the next scan's count update, losing new clusters)
+  const updateSession = useCallback(async (session: Session) => {
+    await IndexedDBCache.saveSession(session)
+    dispatch({ type: 'SESSION_UPDATED', session })
+  }, [])
+
+  const changeLocation = useCallback(async (sessionId: string, location: Location) => {
+    const session = state.sessions.find(s => s.sessionId === sessionId)
+    if (session) await updateSession(relocate(session, location))
+  }, [state.sessions, updateSession])
 
   const addScan = useCallback(async (scan: Scan, materials: Material[]) => {
     await IndexedDBCache.saveScan(scan, materials)
@@ -265,6 +280,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       createSession,
       openSession,
       closeActiveView,
+      updateSession,
+      changeLocation,
       addScan,
       updateScan,
       closeSession,

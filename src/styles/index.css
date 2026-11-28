@@ -171,6 +171,8 @@ label {
   flex-wrap: wrap;
 }
 .session-view-header h2 { font-size: 1.1rem; }
+.location-editor { flex-wrap: wrap; align-items: center; }
+.location-note { color: var(--text-dim); font-size: 0.85rem; }
 
 /* Scan Form */
 .scan-form {

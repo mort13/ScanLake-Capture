@@ -136,6 +136,18 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
   const [stagedPosition, setStagedPosition] = useState<ShipPosition | null>(null)
   const [editingPosition, setEditingPosition] = useState<ShipPosition | null>(null)
   const [positionNote, setPositionNote] = useState('')
+  // An edited scan keeps its own system and body, also after the session has moved on
+  const [editingPlace, setEditingPlace] = useState<{ system: string; gravityWell: string } | null>(null)
+  const place = (editingCaptureId && editingPlace) || session
+
+  // A location change in the session header moves the Region field along (React's "adjust state
+  // when a prop changes"); a scan being edited keeps its region
+  const sessionPlace = `${session.system}\n${session.gravityWell}\n${session.region}`
+  const [seenPlace, setSeenPlace] = useState(sessionPlace)
+  if (sessionPlace !== seenPlace) {
+    setSeenPlace(sessionPlace)
+    if (!editingCaptureId) setForm(f => ({ ...f, region: session.region || '' }))
+  }
 
   // Load data from a previously saved scan into the form
   useEffect(() => {
@@ -156,6 +168,7 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
     setEditingCaptureId(scan.captureId)
     setEditingTimestamp(scan.timestamp)
     setEditingPosition(scan.position ?? null)
+    setEditingPlace({ system: scan.system, gravityWell: scan.gravityWell })
     setShowErrors(false)
     onPreloadConsumed?.()
   }, [preloadedScan]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -288,8 +301,8 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
         org: session.org,
         clusterId,
         timestamp: editingTimestamp!,
-        system: session.system,
-        gravityWell: session.gravityWell,
+        system: place.system,
+        gravityWell: place.gravityWell,
         region: form.region.trim() || 'none',
         place: 'none',
         deposit: form.deposit,
@@ -309,6 +322,7 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
       setEditingCaptureId(null)
       setEditingTimestamp(null)
       setEditingPosition(null)
+      setEditingPlace(null)
     } else {
       // Add new scan
       const captureId = uuidv4()
@@ -368,10 +382,10 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
       await addScan(scan, mats)
     }
 
-    // Reset form but keep deposit if same cluster
+    // Reset form but keep deposit if same cluster; after an edit, back to the session's region
     setForm({
       deposit: clusterDeposit || form.deposit,
-      region: form.region,
+      region: editingCaptureId ? session.region || '' : form.region,
       mass: '',
       resistance: '',
       instability: '',
@@ -539,7 +553,7 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
         <label>
           Region
           <Autocomplete
-            suggestions={REGIONS_BY_GRAVITY_WELL[session.gravityWell] ?? []}
+            suggestions={REGIONS_BY_GRAVITY_WELL[place.gravityWell] ?? []}
             value={form.region}
             onChange={v => updateField('region', v)}
             placeholder="Region (optional)"
@@ -636,6 +650,7 @@ export function ScanForm({ session, onSessionUpdated, preloadedScan, onPreloadCo
           setEditingCaptureId(null)
           setEditingTimestamp(null)
           setEditingPosition(null)
+          setEditingPlace(null)
           setForm({ deposit: '', region: session.region || '', mass: '', resistance: '', instability: '', volume: '', materials: [{ ...EMPTY_MATERIAL }] })
           setShowErrors(false)
         }}>Cancel Edit</button>
