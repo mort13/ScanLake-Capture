@@ -8,7 +8,7 @@
           "name": "mass",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 47,
+          "width": 60,
           "height": 18,
           "filters": {
             "brightness": 0,
@@ -29,14 +29,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 117.0,
-          "ref_y": 98.0
+          "ref_x": 151.4,
+          "ref_y": 95.7
         },
         {
           "name": "material1",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 118,
+          "width": 150,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -57,14 +57,14 @@
           "recognition_mode": "word_cnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 66.0,
-          "ref_y": 301.0
+          "ref_x": 77.9,
+          "ref_y": 300.0
         },
         {
           "name": "qual1",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 30,
+          "width": 35,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -85,14 +85,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 186.0,
-          "ref_y": 311.0
+          "ref_x": 242.0,
+          "ref_y": 302.0
         },
         {
           "name": "material2",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 118,
+          "width": 150,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -113,14 +113,14 @@
           "recognition_mode": "word_cnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 66.0,
-          "ref_y": 325.0
+          "ref_x": 77.4,
+          "ref_y": 324.0
         },
         {
           "name": "qual2",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 30,
+          "width": 35,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -141,14 +141,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 186.0,
-          "ref_y": 336.0
+          "ref_x": 242.0,
+          "ref_y": 326.0
         },
         {
           "name": "material3",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 118,
+          "width": 150,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -169,14 +169,14 @@
           "recognition_mode": "word_cnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 66.0,
-          "ref_y": 349.0
+          "ref_x": 77.9,
+          "ref_y": 348.5
         },
         {
           "name": "qual3",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 30,
+          "width": 35,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -197,8 +197,8 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 186.0,
-          "ref_y": 360.0
+          "ref_x": 242.0,
+          "ref_y": 349.4
         },
         {
           "name": "deposit",
@@ -225,14 +225,14 @@
           "recognition_mode": "word_cnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 6.0,
-          "ref_y": 58.0
+          "ref_x": 5.5,
+          "ref_y": 62.6
         },
         {
           "name": "resistance",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 34,
+          "width": 45,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -253,8 +253,8 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 118.0,
-          "ref_y": 130.0
+          "ref_x": 151.0,
+          "ref_y": 126.5
         },
         {
           "name": "inst",
@@ -281,14 +281,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 118.0,
-          "ref_y": 161.0
+          "ref_x": 142.2,
+          "ref_y": 157.0
         },
         {
           "name": "material4",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 118,
+          "width": 150,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -309,14 +309,14 @@
           "recognition_mode": "word_cnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 66.0,
+          "ref_x": 77.9,
           "ref_y": 373.0
         },
         {
           "name": "material5",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 118,
+          "width": 150,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -337,14 +337,14 @@
           "recognition_mode": "word_cnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 66.0,
+          "ref_x": 77.9,
           "ref_y": 397.0
         },
         {
           "name": "qual4",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 30,
+          "width": 35,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -365,14 +365,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 186.0,
-          "ref_y": 384.0
+          "ref_x": 242.0,
+          "ref_y": 375.2
         },
         {
           "name": "qual5",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 30,
+          "width": 35,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -393,14 +393,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 186.0,
-          "ref_y": 408.0
+          "ref_x": 242.0,
+          "ref_y": 399.3
         },
         {
           "name": "amount1",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 55,
+          "width": 65,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -421,14 +421,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 8.0,
-          "ref_y": 297.0
+          "ref_x": 8.5,
+          "ref_y": 300.1
         },
         {
           "name": "amount2",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 54,
+          "width": 65,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -449,14 +449,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 8.0,
-          "ref_y": 320.0
+          "ref_x": 8.5,
+          "ref_y": 324.1
         },
         {
           "name": "amount3",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 54,
+          "width": 65,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -477,14 +477,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 7.0,
-          "ref_y": 345.0
+          "ref_x": 8.5,
+          "ref_y": 348.6
         },
         {
           "name": "amount4",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 54,
+          "width": 65,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -505,14 +505,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 7.0,
-          "ref_y": 369.0
+          "ref_x": 8.5,
+          "ref_y": 372.6
         },
         {
           "name": "amount5",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 54,
+          "width": 65,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -533,14 +533,14 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 7.0,
-          "ref_y": 393.0
+          "ref_x": 8.5,
+          "ref_y": 396.6
         },
         {
           "name": "volume",
           "x_offset": 0,
           "y_offset": 0,
-          "width": 51,
+          "width": 67,
           "height": 17,
           "filters": {
             "brightness": 0,
@@ -561,8 +561,8 @@
           "recognition_mode": "digit_crnn",
           "template_dir": "",
           "csv_index": 0,
-          "ref_x": 138.0,
-          "ref_y": 246.0
+          "ref_x": 175.0,
+          "ref_y": 241.0
         }
       ],
       "search_region": {
