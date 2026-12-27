@@ -40,6 +40,9 @@ const METRES: Record<string, number> = { m: 1, km: 1000 }
 // cluster, planet, station) that places a scan on a map.
 const SYSTEM_ZONES = ['SolarSystem', 'Root']
 
+// An area of a planet's surface, inside the planet's own zone (sector_ht_desert_001 on Nyx1)
+const SECTOR_ZONE = 'sector'
+
 // The only zone inside the solar system this close to its origin is the vehicle's own frame
 // (the pilot sits ~10 m from the ship's origin); planets and asteroid fields are km across.
 const VEHICLE_FRAME_M = 1000
@@ -137,6 +140,17 @@ export function regionalZone(position: ShipPosition): ZonePosition | null {
   return zones[at] ?? null
 }
 
+/**
+ * The zones written to the `positions` file, in the order of the debug text: the regional zone and
+ * any sector inside it. Empty without a regional zone.
+ */
+export function savedZones(position: ShipPosition): ZonePosition[] {
+  const regional = regionalZone(position)
+  if (!regional) return []
+  const inside = position.zones.slice(0, position.zones.indexOf(regional))
+  return [...inside.filter(z => z.zone.toLowerCase().startsWith(SECTOR_ZONE)), regional]
+}
+
 /** x / y / z in km, or in m when the position is within 10 km of the zone's origin. */
 export function readableZone(zone: ZonePosition): string {
   const values = [zone.x, zone.y, zone.z]
@@ -173,8 +187,9 @@ export function positionText(position: ShipPosition): string[] {
 }
 
 /**
- * A `positions` parquet row (format v3): one per scan, its regional zone (asteroid field, planet,
- * station), else the solar system's. The other Zone lines stay with the scan in this browser.
+ * A `positions` parquet row (format v3): a scan's regional zone (asteroid field, planet, station),
+ * else the solar system's, after a row for the sector of the planet when the ship was in one. The
+ * other Zone lines stay with the scan in this browser.
  */
 export interface PositionRow {
   capture_id: string
@@ -190,10 +205,9 @@ export interface PositionRow {
 }
 
 export function positionRows(captureId: string, position: ShipPosition | null | undefined): PositionRow[] {
-  const z = position ? regionalZone(position) : null
-  if (!position || !z) return []
+  if (!position) return []
   const cam = position.camDir
-  return [{
+  return savedZones(position).map(z => ({
     capture_id: captureId,
     zone_index: z.index,
     zone: z.zone,
@@ -204,7 +218,7 @@ export function positionRows(captureId: string, position: ShipPosition | null | 
     cam_dir_y: cam ? cam[1] : null,
     cam_dir_z: cam ? cam[2] : null,
     confidence: z.confidence,
-  }]
+  }))
 }
 
 /** The last position that parsed, and when; a scan staged later takes it only while it is fresh. */

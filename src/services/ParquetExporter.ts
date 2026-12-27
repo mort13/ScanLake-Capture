@@ -78,8 +78,8 @@ export function buildCompositionsParquet(scans: Scan[], materials: Material[]): 
 }
 
 /**
- * The optional `positions` file (format v3): one row per scan with a ship position, its regional
- * zone (asteroid field, planet, station), else the solar system's.
+ * The optional `positions` file (format v3): per scan with a ship position its regional zone
+ * (asteroid field, planet, station), else the solar system's, and the sector it was in, if any.
  * Null when no scan has a position — then the batch has no positions file.
  */
 export function buildPositionsParquet(scans: Scan[]): ArrayBuffer | null {

@@ -10,6 +10,7 @@ import {
   positionSummary,
   positionText,
   regionalZone,
+  savedZones,
   type ShipPosition,
 } from '../src/ocr/ShipPosition'
 import { LINES, OTHER_LINES } from './helpers'
@@ -115,8 +116,33 @@ describe('regionalZone', () => {
   })
 })
 
+const SECTOR: [string, number, number, number] = ['sector_ht_desert_001', 1200, 300, 20]
+const PLANET: [string, number, number, number] = ['Nyx1', 100500, 200500, 50100]
+
+describe('savedZones', () => {
+  it.each<[ShipPosition, [number, string][]]>([
+    [zones(SHIP, SECTOR, PLANET, SYSTEM, ROOT), [[1, SECTOR[0]], [2, 'Nyx1']]],
+    [zones(SECTOR, PLANET, SYSTEM), [[0, SECTOR[0]], [1, 'Nyx1']]],
+    // the planet's line was not read: the sector is the regional zone, once
+    [zones(SHIP, SECTOR, SYSTEM), [[1, SECTOR[0]]]],
+    // any other zone inside the regional one is not saved
+    [zones(SHIP, ['hangar_1', 1, 2, 3], PLANET, SYSTEM), [[2, 'Nyx1']]],
+    [zones(SHIP, SYSTEM, ROOT), [[1, SYSTEM[0]]]],
+    [zones(SHIP), []],
+  ])('%#', (position, saved) => {
+    expect(savedZones(position).map(z => [z.index, z.zone])).toEqual(saved)
+  })
+})
+
 describe('positionRows', () => {
-  it('has one row per scan, the regional zone, else the solar system', () => {
+  it('has a row for the sector and one for the planet around it', () => {
+    const rows = positionRows('c-4', zones(SHIP, SECTOR, PLANET, SYSTEM, ROOT))
+    expect(rows.map(r => [r.capture_id, r.zone_index, r.zone, r.pos_x])).toEqual([
+      ['c-4', 1, 'sector_ht_desert_001', 1200], ['c-4', 2, 'Nyx1', 100500],
+    ])
+  })
+
+  it('has one row outside a sector: the regional zone, else the solar system', () => {
     const rows = positionRows('c-1', POSITION)
     expect(rows).toEqual([{
       capture_id: 'c-1', zone_index: 2, zone: 'Root', pos_x: -14427194596.0, pos_y: 7825291981.4,

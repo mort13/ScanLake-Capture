@@ -30,7 +30,7 @@ const V3_POSITIONS = [
 ]
 
 describe('the positions parquet', () => {
-  it('has one row per scan (its regional zone, else the system) in the format v3 columns, none for scans without a position', async () => {
+  it('has the regional zone (else the system) of a scan in the format v3 columns, none for scans without a position', async () => {
     const buffer = buildPositionsParquet([scan('c-1', POSITION), scan('c-2'), scan('c-3', null)])!
     const schema = parquetMetadata(buffer).schema.slice(1)
     expect(schema.map(c => [c.name, c.type])).toEqual(V3_POSITIONS)
