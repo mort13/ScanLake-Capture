@@ -147,7 +147,7 @@ export function UserSettings({ open, onClose }: Props) {
                 </button>
                 <div className="account-info">
                   <span className="small-text">Only your Discord ID and name are stored — no email.</span>
-                  <span className="small-text">Your User ID is then restored after clearing the cache or on another PC.</span>
+                  <span className="small-text">Your User ID is then restored after clearing the cache or on another PC, and only devices you log in on can upload under it.</span>
                 </div>
               </div>
             )}

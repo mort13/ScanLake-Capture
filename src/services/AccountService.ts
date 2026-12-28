@@ -2,7 +2,7 @@ import type { AccountInfo } from '../types'
 
 const AUTH_BASE = import.meta.env.VITE_AUTH_URL ?? 'https://auth.scanlake.rocks'
 
-/** Thrown by linkUserId() when another Discord account already owns the ID (HTTP 409). */
+/** Thrown by linkUserId() when the ID belongs to another Discord account or device (HTTP 409). */
 export class UserIdConflictError extends Error {
   constructor(message = 'This ID is already linked to another Discord account') {
     super(message)
@@ -49,10 +49,12 @@ export async function logout(): Promise<void> {
   }
 }
 
-export async function linkUserId(userId: string): Promise<AccountInfo> {
-  const res = await send('POST', '/api/me/user-ids', { userId })
+/** Links the ID to the account (or finds it linked) and lets this browser upload under it. */
+export async function linkUserId(userId: string, idKey: string): Promise<AccountInfo> {
+  const res = await send('POST', '/api/me/user-ids', { userId, idKey })
   if (res.status === 409) {
-    throw new UserIdConflictError()
+    const body = (await res.json().catch(() => ({}))) as { error?: string }
+    throw new UserIdConflictError(body.error)
   }
   return readMe(res, 'Linking user ID')
 }

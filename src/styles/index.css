@@ -391,6 +391,8 @@ label {
   margin-bottom: 16px;
 }
 .settings-section .account-notice { margin-bottom: 0; }
+.session-card:has(> .account-notice) { flex-wrap: wrap; }
+.session-card > .account-notice { flex: 1 0 100%; margin: 10px 0 0; }
 .hotkey-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hotkey-label { font-size: 0.9rem; color: var(--text-dim); }
 .hotkey-bind-btn { min-width: 90px; padding: 4px 12px; font-size: 0.9rem; font-family: monospace; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; color: var(--text); cursor: pointer; text-align: center; transition: border-color 0.15s, background 0.15s; }

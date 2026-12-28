@@ -2,6 +2,8 @@ import type { ShipPosition } from './ocr/ShipPosition'
 
 export interface UserProfile {
   userId: string // uuid4
+  /** This browser's device key: private, sent only to ScanLake Auth and Store (never in a file). */
+  idKey: string
   userName: string
   org: string
   email?: string // optional, for recovery

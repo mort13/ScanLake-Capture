@@ -4,13 +4,26 @@ import type { UserProfile, UserSettings } from '../types'
 const PROFILE_KEY = 'scanlake_user_profile'
 const SETTINGS_KEY = 'scanlake_user_settings'
 
+/** 32 random bytes, base64url without padding. */
+function newIdKey(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(32))
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
 function loadProfile(): UserProfile {
   const stored = localStorage.getItem(PROFILE_KEY)
   if (stored) {
-    return JSON.parse(stored) as UserProfile
+    const parsed = JSON.parse(stored) as UserProfile
+    // Backfill the device key for profiles that predate it
+    if (!parsed.idKey) {
+      parsed.idKey = newIdKey()
+      saveProfile(parsed)
+    }
+    return parsed
   }
   const profile: UserProfile = {
     userId: uuidv4(),
+    idKey: newIdKey(),
     userName: '',
     org: '',
     email: '',

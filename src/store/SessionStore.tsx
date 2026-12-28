@@ -95,7 +95,8 @@ interface SessionContextValue {
   changeLocation: (sessionId: string, location: Location) => Promise<void>
   addScan:(scan: Scan, materials: Material[]) => Promise<void>
   updateScan: (scan: Scan, materials: Material[]) => Promise<void>
-  closeSession: (sessionId: string) => Promise<void>
+  /** Uploads and closes the session. If the upload fails it stays open; returns why, else null. */
+  closeSession: (sessionId: string) => Promise<string | null>
   archiveSession: (sessionId: string) => Promise<void>
   deleteSessionWithoutUploading: (sessionId: string) => Promise<void>
   getClusterDeposit: (clusterId: string) => string | undefined
@@ -193,11 +194,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     dispatch({ type: 'SCAN_UPDATED', scan, materials })
   }, [])
 
-  const flushBatch = useCallback(async (session: Session) => {
+  const flushBatch = useCallback(async (session: Session): Promise<string | null> => {
     const profile = UserStore.loadProfile()
     const settings = UserStore.loadSettings()
     const scans = await IndexedDBCache.getScansForSession(session.sessionId)
-    if (scans.length === 0) return
+    if (scans.length === 0) return null
 
     const allMaterials: Material[] = []
     for (const scan of scans) {
@@ -211,7 +212,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     // Ship positions: always in downloaded batches, uploaded only when the player opted in
     const positionsBuffer = buildPositionsParquet(scans)
 
-    await uploadBatch({
+    const problem = await uploadBatch({
       userId: profile.userId,
       sessionId: session.sessionId,
       batchNumber: batchNum,
@@ -222,6 +223,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       positionsParquet: positionsBuffer,
       uploadPositions: settings.uploadPositions === true,
     })
+    // Not stored: keep the session and its scans so it can be tried again
+    if (problem) return problem
 
     if (settings.autoDownload) {
       downloadBlob(scansBuffer, `${profile.userId}_scans_${session.sessionId}_batch${batchNum}.parquet`)
@@ -244,12 +247,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       await IndexedDBCache.deleteSession(session.sessionId)
       dispatch({ type: 'SESSION_REMOVED', sessionId: session.sessionId })
     }
+    return null
   }, [])
 
   const closeSession = useCallback(async (sessionId: string) => {
     const session = state.sessions.find(s => s.sessionId === sessionId)
-    if (!session) return
-    await flushBatch(session)
+    if (!session) return null
+    return flushBatch(session)
   }, [state.sessions, flushBatch])
 
   const archiveSession = useCallback(async (sessionId: string) => {

@@ -19,6 +19,18 @@ export function SessionList({ onOpenSession }: Props) {
   const [gravityWell, setGravityWell] = useState('')
   const [region, setRegion] = useState('')
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null)
+  const [uploading, setUploading] = useState<string | null>(null)
+  const [problems, setProblems] = useState<Record<string, string | null>>({})
+
+  async function handleClose(sessionId: string) {
+    setUploading(sessionId)
+    try {
+      const problem = await closeSession(sessionId)
+      setProblems(p => ({ ...p, [sessionId]: problem }))
+    } finally {
+      setUploading(null)
+    }
+  }
 
   async function handleCreate() {
     if (!system || !gravityWell) return
@@ -87,17 +99,23 @@ export function SessionList({ onOpenSession }: Props) {
             {session.status === 'active' && (
               <>
                 <button onClick={() => onOpenSession(session.sessionId)} className="btn-sm">Open</button>
-                <button onClick={() => closeSession(session.sessionId)} className="btn-sm btn-warning">Close & Upload</button>
+                <button onClick={() => handleClose(session.sessionId)} className="btn-sm btn-warning" disabled={uploading !== null}>
+                  {uploading === session.sessionId ? 'Uploading…' : 'Close & Upload'}
+                </button>
                 <button onClick={() => setDeleteConfirm(session.sessionId)} className="btn-sm btn-danger">Delete</button>
               </>
             )}
-            {session.status !== 'active' && (
+            {(session.status !== 'active' || problems[session.sessionId]) && (
               <button onClick={() => handleDownload(session.sessionId)} className="btn-sm">Download</button>
             )}
             {session.status === 'closed' && (
               <button onClick={() => archiveSession(session.sessionId)} className="btn-sm btn-danger">Archive</button>
             )}
           </div>
+
+          {problems[session.sessionId] && (
+            <p className="account-notice">Not uploaded: {problems[session.sessionId]} Your scans are still here.</p>
+          )}
 
           {deleteConfirm === session.sessionId && (
             <div className="confirmation-dialog">

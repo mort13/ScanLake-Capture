@@ -1,4 +1,4 @@
-import { getSessionToken, clearToken } from './AuthService'
+import { getSessionToken, clearToken, errorText } from './AuthService'
 
 const STORE_API_BASE = import.meta.env.VITE_STORE_API_BASE ?? 'https://scanlake-store.mo-55d.workers.dev'
 const UPLOAD_URL = `${STORE_API_BASE}/api/upload`
@@ -44,26 +44,32 @@ export function uploadForm(payload: UploadPayload): FormData {
   return formData
 }
 
-export async function uploadBatch(payload: UploadPayload): Promise<boolean> {
+/** Null when the batch is stored, else why not. Nothing may be cleaned up locally then. */
+export async function uploadBatch(payload: UploadPayload): Promise<string | null> {
   const formData = uploadForm(payload)
 
-  try {
-    const token = await getSessionToken(payload.userId, payload.sessionId)
-    const res = await fetch(UPLOAD_URL, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
-      body: formData,
-    })
+  for (let attempt = 1; ; attempt++) {
+    let res: Response
+    try {
+      const token = await getSessionToken(payload.userId, payload.sessionId)
+      res = await fetch(UPLOAD_URL, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      })
+    } catch (err) {
+      console.warn(`Upload to ${UPLOAD_URL} failed:`, err)
+      // fetch() rejects with a TypeError when there is no connection
+      return err instanceof Error && !(err instanceof TypeError) ? err.message : 'The upload server cannot be reached.'
+    }
     if (res.ok) {
       console.log(`Batch ${payload.batchNumber} uploaded successfully`)
-      return true
+      return null
     }
     if (res.status === 401) {
       clearToken()
+      if (attempt === 1) continue // the token had expired: once more with a new one
     }
-  } catch (err) {
-    console.warn(`Upload to ${UPLOAD_URL} failed. Data still flushed locally.`, err)
+    return errorText(res)
   }
-  // Return true anyway so local state progresses - data is already exported to parquet
-  return true
 }
