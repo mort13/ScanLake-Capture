@@ -30,7 +30,7 @@ export default function App() {
             {/* Back to the landing page; the mark is the same drawing as public/favicon.svg */}
             <a className="brand" href="https://scanlake.rocks/" title="ScanLake home">
               <svg className="logo-mark" width="16" height="16" viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-                <path fill="currentColor" fillRule="evenodd" d="M7 1h2v1h1v1h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H7v-1H6v-1H5v-1H4v-1H3v-1H2V9H1V7h1V6h1V5h1V4h1V3h1V2h1zM7 3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H7v-1H6v-1H5v-1H4V9H3V7h1V6h1V5h1V4h1zM7 5h2v1h1v1h1v2h-1v1h-1v1H7v-1H6V9H5V7h1V6h1z" />
+                <path fill="currentColor" d="M6 2h2v1h-2zM5 3h4v1h-4zM5 4h4v1h-4zM4 5h6v1h-6zM4 6h6v1h-6zM11 6h2v1h-2zM3 7h11v1h-11zM1 8h14v1h-14zM1 10h6v1h-6zM8 10h7v1h-7zM3 12h4v1h-4zM8 12h2v1h-2zM11 12h2v1h-2zM4 14h2v1h-2zM7 14h3v1h-3z" />
               </svg>
               ScanLake
             </a>{' '}
